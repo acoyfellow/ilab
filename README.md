@@ -2,6 +2,8 @@
 
 **ilab** is a durable, self-hosted coding lab designed to run on spare Linux hardware (such as a repurposed iMac or mini PC). It combines local `llama.cpp` inference, crash-resilient Pi coding-agent sessions, a Foldkit + Effect web client, and zero-trust ingress through Cloudflare Access and Cloudflare Mesh.
 
+![ilab web UI showing durable coding chats, live tool execution, and context gauge](docs/screenshot.png)
+
 ## Architecture
 
 ```
