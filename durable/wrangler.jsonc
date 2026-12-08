@@ -1,0 +1,12 @@
+{
+  "name": "ilab-durable",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-22",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "alias": { "undici": "./src/workerd/undici.ts", "cloudflare:email": "./src/workerd/email.ts" },
+  "define": { "import.meta.url": "\"file:///bundle/index.js\"" },
+  "vars": { "LOCAL_LLM_URL": "http://127.0.0.1:8081", "RELAY_URL": "http://127.0.0.1:8082" },
+  "durable_objects": { "bindings": [{ "name": "PI_AGENT", "class_name": "PiAgent" }, { "name": "SCREEN", "class_name": "ScreenDO" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PiAgent"] }, { "tag": "v2", "new_sqlite_classes": ["ScreenDO"] }]
+}

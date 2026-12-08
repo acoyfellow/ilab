@@ -1,0 +1,14 @@
+[Unit]
+Description=ilab durable Pi session host (.jsonl + auto-resume)
+After=network-online.target
+
+[Service]
+User=ilab
+WorkingDirectory=/opt/ilab
+EnvironmentFile=-/etc/ilab/ilab.env
+ExecStart=/usr/bin/node /opt/ilab/host/pi-host.mjs
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

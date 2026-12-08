@@ -1,0 +1,15 @@
+[Unit]
+Description=ilab web server and WebSocket hub
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=ilab
+WorkingDirectory=/opt/ilab
+EnvironmentFile=-/etc/ilab/ilab.env
+ExecStart=/usr/bin/node /opt/ilab/host/server.mjs
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

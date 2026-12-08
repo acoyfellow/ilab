@@ -1,0 +1,216 @@
+.composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 880px;
+  margin: 6px auto 0;
+}
+
+.composer-foot .hint {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.context {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: var(--mute, var(--dim));
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  cursor: help;
+}
+
+.context-bar {
+  position: relative;
+  width: 72px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--screen-line, var(--line));
+  overflow: visible;
+}
+
+.context-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 2px;
+  background: var(--dim);
+  transition: width 240ms var(--press, ease), background-color 240ms var(--press, ease);
+}
+
+.context-mark {
+  position: absolute;
+  top: -2px;
+  width: 1px;
+  height: 7px;
+  background: var(--fg);
+  opacity: 0.35;
+}
+
+.context.warm .context-fill {
+  background: var(--orange-300, var(--warn));
+}
+
+.context.warm {
+  color: var(--fg);
+}
+
+.context.hot .context-fill {
+  background: var(--orange-500, var(--accent));
+}
+
+.context.hot {
+  color: var(--hot, var(--accent));
+}
+
+.context.busy .context-fill {
+  animation: context-pulse 1.2s var(--press, ease) infinite;
+}
+
+@keyframes context-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.field {
+  position: relative;
+}
+
+.slash-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: 20;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  max-height: min(320px, 45vh);
+  overflow: hidden auto;
+  border: 1px solid var(--screen-line, var(--line));
+  border-radius: 10px;
+  background: var(--screen-2, var(--bg-2));
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+}
+
+.slash-item {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 10px;
+  min-height: 32px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.slash-item[aria-selected="true"] {
+  background: var(--bg-3);
+}
+
+.slash-trigger {
+  color: var(--hot, var(--accent));
+  font-weight: 700;
+}
+
+.slash-args {
+  color: var(--mute, var(--dim));
+}
+
+.slash-desc {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dim);
+}
+
+.compaction {
+  max-width: 880px;
+  margin: 18px auto;
+  color: var(--mute, var(--dim));
+  font-size: 12px;
+}
+
+.compaction summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.compaction summary::-webkit-details-marker {
+  display: none;
+}
+
+.compaction summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.compaction-rule {
+  flex: 1;
+  height: 0;
+  border-top: 1px dashed var(--screen-line, var(--line));
+}
+
+.compaction-label {
+  letter-spacing: 0.04em;
+}
+
+.compaction[open] .compaction-label {
+  color: var(--fg);
+}
+
+.compaction-summary {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--screen-line, var(--line));
+  border-radius: 8px;
+  background: var(--screen-2, var(--bg-2));
+  color: var(--dim);
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .context-bar {
+    width: 44px;
+  }
+
+  .composer-foot .hint {
+    display: none;
+  }
+
+  .composer-foot {
+    justify-content: flex-end;
+  }
+
+  .slash-item {
+    grid-template-columns: max-content minmax(0, 1fr);
+    min-height: 44px;
+  }
+
+  .slash-args {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .context-fill {
+    transition: none;
+  }
+
+  .context.busy .context-fill {
+    animation: none;
+  }
+}

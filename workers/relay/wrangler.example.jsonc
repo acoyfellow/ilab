@@ -1,0 +1,16 @@
+{
+  "name": "ilab-relay",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-22",
+  "account_id": "YOUR_CLOUDFLARE_ACCOUNT_ID",
+  "workers_dev": false,
+  "routes": [{ "pattern": "ilab-relay.example.com", "custom_domain": true }],
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "BUDGET", "class_name": "Budget" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Budget"] }],
+  "vars": {
+    "ORIGIN_VERIFY_URL": "http://198.51.100.10:8090/verify",
+    "ALLOWED_MODELS": "@cf/deepseek-ai/deepseek-v4.1-flash-1017,@cf/moonshotai/kimi-k2.6,@cf/zai-org/glm-5.1,@cf/google/gemma-4-26b-a4b-it,@cf/openai/gpt-oss-120b",
+    "DAILY_REQUEST_CAP": "500"
+  }
+}

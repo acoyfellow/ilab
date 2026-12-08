@@ -1,0 +1,13 @@
+[Unit]
+Description=ilab mesh gate (Cloudflare Worker -> loopback server, shared header secret required)
+After=network-online.target ilab-server.service
+
+[Service]
+User=ilab
+EnvironmentFile=-/etc/ilab/ilab.env
+ExecStart=/usr/bin/node /opt/ilab/host/mesh-gate.mjs
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

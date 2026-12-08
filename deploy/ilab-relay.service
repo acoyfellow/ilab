@@ -1,0 +1,13 @@
+[Unit]
+Description=ilab relay client (one-time Mesh ticket verifier + Workers AI proxy)
+After=network-online.target
+
+[Service]
+User=ilab
+EnvironmentFile=-/etc/ilab/ilab.env
+ExecStart=/usr/bin/node /opt/ilab/host/relay-client.mjs
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

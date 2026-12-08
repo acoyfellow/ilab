@@ -1,0 +1,14 @@
+[Unit]
+Description=Local LLM router (llama.cpp with loopback API key)
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+User=ilab
+ExecStart=/usr/local/bin/llama-server --models-dir /var/lib/ilab/models --models-max 1 --jinja --host 127.0.0.1 --port 8081 --api-key-file /etc/ilab/llm.key --no-webui -t 4 -c 8192
+Restart=always
+RestartSec=2
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

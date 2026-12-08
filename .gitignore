@@ -1,0 +1,16 @@
+node_modules/
+client/dist/
+durable/.wrangler/
+workers/*/wrangler.jsonc
+workers/*/.wrangler/
+.dev.vars
+.env
+.env.local
+*.secret
+*.key
+sessions/
+durable-state/
+snapshots/
+.guardrail/
+.DS_Store
+*.log

@@ -1,0 +1,23 @@
+{
+  "name": "ilab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Durable, self-hosted coding lab with local llama.cpp models, Cloudflare Workers AI relay, and Cloudflare Access + Mesh ingress.",
+  "license": "MIT",
+  "scripts": {
+    "start:server": "node host/server.mjs",
+    "start:pi-host": "node host/pi-host.mjs",
+    "start:mesh-gate": "node host/mesh-gate.mjs",
+    "start:relay-client": "node host/relay-client.mjs",
+    "audit:oss": "node scripts/oss-audit.mjs",
+    "test:security": "node --test test/security.test.mjs",
+    "check:client": "npm --prefix client run check",
+    "check:durable": "npm --prefix durable run typecheck",
+    "check": "npm run audit:oss && npm run test:security && npm run check:client && npm run check:durable"
+  },
+  "dependencies": {
+    "effect": "4.1.4",
+    "ws": "^8.18.0"
+  }
+}
